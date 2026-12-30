@@ -30,11 +30,11 @@ const getOpenaiClient = () => {
 };
 
 // Helper to map model names if using OpenRouter
-const getModelName = (modelName = "gpt-3.5-turbo") => {
+const getModelName = (modelName = "nemotron-3.5-super-vl:free") => {
   const apiKey = settings.OPENAI_API_KEY;
   if (apiKey && apiKey.startsWith("sk-or-v1-")) {
-    if (modelName === "gpt-3.5-turbo") {
-      return "openai/gpt-3.5-turbo";
+    if (modelName === "nemotron-3.5-super-vl:free") {
+      return "nvidia/nemotron-3.5-super-vl:free";
     }
   }
   return modelName;
@@ -135,7 +135,7 @@ ${truncatedText}
 Provide a clear, student-friendly summary.`;
 
     const response = await client.chat.completions.create({
-      model: getModelName("gpt-3.5-turbo"),
+      model: getModelName("nemotron-3.5-super-vl:free"),
       messages: [{ role: "user", content: prompt }],
       max_tokens: 1000,
       temperature: 0.5
@@ -182,7 +182,7 @@ Content:
 ${truncatedText}`;
 
     const response = await client.chat.completions.create({
-      model: getModelName("gpt-3.5-turbo"),
+      model: getModelName("nemotron-3.5-super-vl:free"),
       messages: [{ role: "user", content: prompt }],
       max_tokens: 2000,
       temperature: 0.7,
@@ -238,7 +238,7 @@ Content:
 ${truncatedText}`;
 
     const response = await client.chat.completions.create({
-      model: getModelName("gpt-3.5-turbo"),
+      model: getModelName("nemotron-3.5-super-vl:free"),
       messages: [{ role: "user", content: prompt }],
       max_tokens: 3000,
       temperature: 0.7,
@@ -284,7 +284,7 @@ Student's Question: ${question}
 Provide a clear, accurate, and educational answer.`;
 
     const response = await client.chat.completions.create({
-      model: getModelName("gpt-3.5-turbo"),
+      model: getModelName("nemotron-3.5-super-vl:free"),
       messages: [
         { role: "system", content: "You are a helpful educational AI tutor for college students." },
         { role: "user", content: prompt }
